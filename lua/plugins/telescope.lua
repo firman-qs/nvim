@@ -65,7 +65,9 @@ return { -- Fuzzy Finder (files, lsp, etc)
 						["<C-q>"] = actions.send_selected_to_qflist + actions.open_qflist,
 					},
 				},
+				borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
 				layout_strategy = "bottom_pane",
+				-- layout_strategy = "flex",
 				layout_config = {
 					vertical = {
 						width = 0.75,
@@ -91,7 +93,7 @@ return { -- Fuzzy Finder (files, lsp, etc)
 
 		-- See `:help telescope.builtin`
 		local builtin = require("telescope.builtin")
-		vim.keymap.set("n", "<leader>ps", builtin.help_tags, { desc = "[S]earch [H]elp" })
+		vim.keymap.set("n", "<leader>ph", builtin.help_tags, { desc = "[S]earch [H]elp" })
 		vim.keymap.set("n", "<leader>pk", builtin.keymaps, { desc = "[S]earch [K]eymaps" })
 		vim.keymap.set("n", "<leader>pf", builtin.find_files, { desc = "[S]earch [F]iles" })
 		vim.keymap.set("n", "<leader>ps", builtin.builtin, { desc = "[S]earch [S]elect Telescope" })
@@ -108,12 +110,14 @@ return { -- Fuzzy Finder (files, lsp, etc)
 		local fuzzy_find_my_buffer = function()
 			-- You can pass additional configuration to Telescope to change the theme, layout, etc.
 			builtin.current_buffer_fuzzy_find(require("telescope.themes").get_ivy({
-				winblend = 10,
+				winblend = 0,
 				previewer = true,
 			}))
 		end
-		vim.keymap.set("n", "/", fuzzy_find_my_buffer, { desc = "[/] Fuzzily search in current buffer" })
+		-- vim.keymap.set("n", "/", fuzzy_find_my_buffer, { desc = "[/] Fuzzily search in current buffer" })
 		vim.keymap.set("n", "<leader>sb", fuzzy_find_my_buffer, { desc = "[SB] Fuzzily search in current buffer" })
+		vim.keymap.set("n", "<c-f>", fuzzy_find_my_buffer, { desc = "[SB] Fuzzily search in current buffer" })
+		vim.keymap.set("n", "<leader>/", fuzzy_find_my_buffer, { desc = "[SB] Fuzzily search in current buffer" })
 
 		-- It's also possible to pass additional configuration options.
 		--  See `:help telescope.builtin.live_grep()` for information about particular keys

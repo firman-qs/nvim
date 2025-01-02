@@ -269,6 +269,11 @@ return {
 			--  So, we create new capabilities with nvim cmp, and then broadcast that to the servers.
 			local capabilities = vim.lsp.protocol.make_client_capabilities()
 			capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
+			-- require("lspconfig").gdscript.setup(capabilities)
+			require("lspconfig")["gdscript"].setup({
+				name = "godot",
+				cmd = vim.lsp.rpc.connect("127.0.0.1", "6005"),
+			})
 
 			-- Enable the following language servers
 			--  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
@@ -431,7 +436,8 @@ return {
 						luasnip.lsp_expand(args.body)
 					end,
 				},
-				completion = { completeopt = "menu,menuone,noinsert" },
+				-- completion = { completeopt = "menu,menuone,noinsert" },
+				completion = {},
 
 				-- For an understanding of why these mappings were
 				-- chosen, you will need to read `:help ins-completion`
@@ -536,7 +542,7 @@ return {
 			-- cursor location to LINE:COLUMN
 			---@diagnostic disable-next-line: duplicate-set-field
 			statusline.section_location = function()
-				return "%2l:%-2v"
+				return "on :: %2l:%-2v"
 			end
 
 			-- ... and there is more!
@@ -603,5 +609,16 @@ return {
 		--    - Incremental selection: Included, see `:help nvim-treesitter-incremental-selection-mod`
 		--    - Show your current context: https://github.com/nvim-treesitter/nvim-treesitter-context
 		--    - Treesitter + textobjects: https://github.com/nvim-treesitter/nvim-treesitter-textobjects
+	},
+	{
+		"brenoprata10/nvim-highlight-colors",
+		lazy = true,
+		event = "VeryLazy",
+		config = function()
+			require("nvim-highlight-colors").setup({})
+			local highlighter = require("nvim-highlight-colors")
+			highlighter.turnOff()
+			vim.keymap.set("n", "<leader>tc", highlighter.toggle, { desc = "[T]oggle [C]olor Highlight" })
+		end,
 	},
 }

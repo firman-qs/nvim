@@ -50,9 +50,10 @@ vim.opt.splitbelow = true
 -- Sets how neovim will display certain whitespace characters in the editor.
 --  See `:help 'list'`
 --  and `:help 'listchars'`
-vim.opt.list = true
+vim.opt.list = false
 -- vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
-vim.opt.listchars = { tab = "· ", trail = "·", nbsp = "␣" }
+-- vim.opt.listchars = { tab = "· ", trail = "·", nbsp = "␣" }
+vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣", eol = "󰌑" }
 
 -- Preview substitutions live, as you type!
 vim.opt.inccommand = "split"
@@ -73,7 +74,10 @@ vim.opt.guicursor = ""
 vim.opt.smartindent = true
 
 -- Enable line wrapping
-vim.opt.wrap = true
+vim.opt.wrap = false
+
+-- conceal
+-- vim.o.conceallevel = 2
 
 -- Disable swapfile
 vim.opt.swapfile = false
@@ -113,8 +117,10 @@ vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "ctrl backspace" })
 
 -- Save file with Alt+S or <leader>fs
 vim.keymap.set("n", "<leader>fs", vim.cmd.w, { desc = "Save File" })
-vim.keymap.set("n", "<A-e>", ":Ex<cr>", { desc = "Open netrw" })
-vim.keymap.set("n", "<leader>.", ":Ex<cr>", { desc = "Open netrw" })
+-- vim.keymap.set("n", "<A-e>", ":Ex<cr>", { desc = "Open netrw" })
+-- vim.keymap.set("n", "<leader>.", ":Ex<cr>", { desc = "Open netrw" })
+vim.keymap.set("n", "<A-e>", ":Triptych<CR>", { desc = "Open triptych" })
+vim.keymap.set("n", "<leader>.", ":Triptych<CR>", { desc = "Open triptych" })
 
 -- Move lines up and down
 vim.keymap.set("n", "<A-k>", ":m -2<CR>")
@@ -136,11 +142,6 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz")
 -- Better search navigation
 vim.keymap.set("n", "n", "nzzzv")
 vim.keymap.set("n", "N", "Nzzzv")
-
-vim.keymap.set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
-vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
-vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
-vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
 vim.keymap.set("n", "<leader>wh", "<C-w><C-h>", { desc = "Move focus to the left window" })
 vim.keymap.set("n", "<leader>wl", "<C-w><C-l>", { desc = "Move focus to the right window" })

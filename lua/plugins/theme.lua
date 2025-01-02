@@ -1,35 +1,284 @@
 return {
 	{
-		"projekt0n/caret.nvim",
-		lazy = false, -- make sure we load this during startup if it is your main colorscheme
-		priority = 1000, -- make sure to load this before all the other start plugins
+		"craftzdog/solarized-osaka.nvim",
+		lazy = false,
+		priority = 1000,
 		config = function()
-			require("caret").setup({
-				options = {
-					transparent = false, -- Set to true to disable background setting
-					inverted_signs = false, -- Controls inverted Signcolumn highlighting
-					styles = { -- Define styles for various syntax groups
-						bold = true,
-						italic = true,
-						strikethrough = true,
-						undercurl = true,
-						underline = true,
-					},
-					inverse = { -- Determines inverse highlights for different types
-						match_paren = true,
-						visual = false,
-						search = true,
-					},
-				},
-				mapping = { -- Configure key mappings
-					toggle_bg = nil, -- Assign a specific key for toggling background
-				},
-				groups = {},
+			require("solarized-osaka").setup({
+				transparent = false,
+				terminal_colors = true,
+				dim_inactive = true,
 			})
-
-			vim.cmd("colorscheme caret")
+			vim.cmd([[colorscheme solarized-osaka]])
 		end,
 	},
+	-- {
+	-- 	"phha/zenburn.nvim",
+	-- 	config = function()
+	-- 		require("zenburn").setup()
+	-- 		vim.cmd("colorscheme zenburn")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"ofirgall/ofirkai.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		require("ofirkai").setup({
+	-- 			theme = nil, -- Choose theme to use, available themes: 'dark_blue'
+	-- 			remove_italics = true, -- Option to change all the italics style to none
+	-- 		})
+	-- 		vim.cmd("colorscheme ofirkai")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"navarasu/onedark.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		require("onedark").setup({
+	-- 			style = "darker",
+	-- 			transparent = false, -- Show/hide background
+	-- 			term_colors = true, -- Change terminal color as per the selected theme style
+	-- 			cmp_itemkind_reverse = false, -- reverse item kind highlights in cmp menu
+	--
+	-- 			-- toggle theme style ---
+	-- 			toggle_style_key = nil, -- keybind to toggle theme style. Leave it nil to disable it, or set it to a string, for example "<leader>ts"
+	-- 			toggle_style_list = { "dark", "darker", "cool", "deep", "warm", "warmer", "light" }, -- List of styles to toggle between
+	--
+	-- 			-- Change code style ---
+	-- 			-- Options are italic, bold, underline, none
+	-- 			-- You can configure multiple style with comma separated, For e.g., keywords = 'italic,bold'
+	-- 			code_style = {
+	-- 				comments = "italic",
+	-- 				keywords = "none",
+	-- 				functions = "none",
+	-- 				strings = "none",
+	-- 				variables = "none",
+	-- 			},
+	--
+	-- 			-- Lualine options --
+	-- 			lualine = {
+	-- 				transparent = false, -- lualine center bar transparency
+	-- 			},
+	--
+	-- 			-- Custom Highlights --
+	-- 			colors = {}, -- Override default colors
+	-- 			highlights = {}, -- Override highlight groups
+	--
+	-- 			-- Plugins Config --
+	-- 			diagnostics = {
+	-- 				darker = true, -- darker colors for diagnostic
+	-- 				undercurl = true, -- use undercurl instead of underline for diagnostics
+	-- 				background = true, -- use background color for virtual text
+	-- 			},
+	-- 		})
+	-- 		require("onedark").load()
+	-- 	end,
+	-- },
+	-- {
+	-- 	"xiantang/darcula-dark.nvim",
+	-- 	config = function()
+	-- 		vim.cmd("colorscheme darcula-dark")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"mikesmithgh/gruvsquirrel.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		-- load colorscheme on startup
+	-- 		vim.cmd([[colorscheme gruvsquirrel]])
+	-- 	end,
+	-- },
+	-- {
+	-- 	"miikanissi/modus-themes.nvim",
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		require("modus-themes").setup({
+	-- 			style = "auto",
+	-- 			variant = "deuteranopia",
+	-- 			dim_inactive = false,
+	-- 			hide_inactive_statusline = true,
+	-- 		})
+	-- 		vim.cmd("colorscheme modus")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"Mofiqul/vscode.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		vim.cmd("colorscheme vscode")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"blazkowolf/gruber-darker.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		vim.cmd("colorscheme gruber-darker")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"zootedb0t/citruszest.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		vim.cmd("colorscheme citruszest")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"xero/miasma.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		vim.cmd("colorscheme miasma")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"rebelot/kanagawa.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		require("kanagawa").setup({
+	-- 			compile = true, -- enable compiling the colorscheme
+	-- 			undercurl = true, -- enable undercurls
+	-- 			commentStyle = { italic = true },
+	-- 			functionStyle = {},
+	-- 			keywordStyle = { italic = true },
+	-- 			statementStyle = { bold = true },
+	-- 			typeStyle = {},
+	-- 			colors = { -- add/modify theme and palette colors
+	-- 				palette = {},
+	-- 				theme = { wave = {}, lotus = {}, dragon = {}, all = {} },
+	-- 			},
+	-- 			overrides = function(colors) -- add/modify highlights
+	-- 				return {}
+	-- 			end,
+	-- 			transparent = true, -- do not set background color
+	-- 			dimInactive = true, -- dim inactive window `:h hl-NormalNC`
+	-- 			terminalColors = true, -- define vim.g.terminal_color_{0,17}
+	-- 			theme = "dragon", -- Load "wave" theme when 'background' option is not set
+	-- 			background = { -- map the value of 'background' option to a theme
+	-- 				dark = "wave", -- try "dragon" !
+	-- 				light = "lotus",
+	-- 			},
+	-- 		})
+	--
+	-- 		vim.cmd.colorscheme("kanagawa")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"folke/tokyonight.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		require("tokyonight").setup({
+	-- 			-- style = "moon",
+	-- 			dim_inactive = true,
+	-- 			cache = true,
+	-- 		})
+	-- 		vim.cmd.colorscheme("tokyonight")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"shaunsingh/nord.nvim",
+	-- 	config = function()
+	-- 		require("nord").set({})
+	-- 		vim.g.nord_contrast = false
+	-- 		vim.g.nord_borders = false
+	-- 		vim.g.nord_disable_background = false
+	-- 		vim.g.nord_italic = false
+	-- 		vim.g.nord_uniform_diff_background = true
+	-- 		vim.g.nord_bold = false
+	-- 		vim.cmd.colorscheme("nord")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"gmr458/cold.nvim",
+	-- 	config = function()
+	-- 		vim.cmd.colorscheme("cold")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"sainnhe/gruvbox-material",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		-- vim.g.gruvbox_material_transparent_background = 1
+	-- 		-- vim.g.gruvbox_material_background = "hard"
+	-- 		-- vim.g.gruvbox_material_foreground = "original"
+	-- 		vim.g.gruvbox_material_enable_italic = true
+	-- 		vim.cmd.colorscheme("gruvbox-material")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"sainnhe/everforest",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		-- Optionally configure and load the colorscheme
+	-- 		-- directly inside the plugin declaration.
+	-- 		vim.g.everforest_enable_italic = false
+	-- 		vim.g.everforest_better_perfomance = 1
+	-- 		vim.g.everforest_background = "soft"
+	-- 		vim.cmd.colorscheme("everforest")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"polirritmico/monokai-nightasty.nvim",
+	-- 	lazy = false,
+	-- 	priority = 1000,
+	-- 	config = function()
+	-- 		require("monokai-nightasty").setup({})
+	-- 		vim.cmd("colorscheme monokai-nightasty")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"ofirgall/ofirkai.nvim",
+	-- 	config = function()
+	-- 		require("ofirkai").setup({})
+	-- 		vim.cmd("colorscheme ofirkai")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"rockerBOO/boo-colorscheme-nvim",
+	-- 	config = function()
+	-- 		vim.cmd("colorscheme forest_stream")
+	-- 	end,
+	-- },
+	-- {
+	-- 	"projekt0n/caret.nvim",
+	-- 	lazy = false, -- make sure we load this during startup if it is your main colorscheme
+	-- 	priority = 1000, -- make sure to load this before all the other start plugins
+	-- 	config = function()
+	-- 		require("caret").setup({
+	-- 			options = {
+	-- 				transparent = false, -- Set to true to disable background setting
+	-- 				inverted_signs = false, -- Controls inverted Signcolumn highlighting
+	-- 				styles = { -- Define styles for various syntax groups
+	-- 					bold = true,
+	-- 					italic = true,
+	-- 					strikethrough = true,
+	-- 					undercurl = true,
+	-- 					underline = true,
+	-- 				},
+	-- 				inverse = { -- Determines inverse highlights for different types
+	-- 					match_paren = true,
+	-- 					visual = false,
+	-- 					search = true,
+	-- 				},
+	-- 			},
+	-- 			mapping = { -- Configure key mappings
+	-- 				toggle_bg = nil, -- Assign a specific key for toggling background
+	-- 			},
+	-- 			groups = {},
+	-- 		})
+	--
+	-- 		vim.cmd("colorscheme caret")
+	-- 	end,
+	-- },
 	-- {
 	-- 	"rose-pine/neovim",
 	-- 	name = "rose-pine",
