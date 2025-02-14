@@ -1,14 +1,17 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-
+vim.o.pumheight = 9
 -- Enable line numbers by default
 vim.opt.number = true
 
+-- vim.opt.showtabline = 2
 -- Enable relative line numbers for easier navigation
-vim.opt.relativenumber = true
+vim.opt.relativenumber = false
+
+-- vim.o.statuscolumn = "%s %l %r "
 
 -- Set to true if you have a Nerd Font installed and selected in the terminal
-vim.g.have_nerd_font = false
+vim.g.have_nerd_font = true
 
 -- Enable mouse mode for easier resizing of splits, etc.
 vim.opt.mouse = "a"
@@ -59,16 +62,13 @@ vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣", eol = "󰌑" }
 vim.opt.inccommand = "split"
 
 -- Highlight the line where the cursor is located
-vim.opt.cursorline = true
+vim.opt.cursorline = false
 
 -- Minimal number of screen lines to keep above and below the cursor
-vim.opt.scrolloff = 10
+vim.opt.scrolloff = 2
 
 -- Highlight search results, but clear with <Esc> in normal mode
 vim.opt.hlsearch = true
-
--- Configure cursor appearance
-vim.opt.guicursor = ""
 
 -- Enable smart indentation
 vim.opt.smartindent = true
@@ -103,7 +103,8 @@ vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 
 -- Disable search highlight with Escape
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+vim.keymap.set("n", "<Esc><Esc>", "<cmd>nohlsearch<CR>")
+vim.keymap.set("n", "<Esc>", "<cmd>noh<CR>")
 
 -- Diagnostic keymaps
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
@@ -117,10 +118,12 @@ vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "ctrl backspace" })
 
 -- Save file with Alt+S or <leader>fs
 vim.keymap.set("n", "<leader>fs", vim.cmd.w, { desc = "Save File" })
+vim.keymap.set("n", "<C-s>", vim.cmd.w, { desc = "Save File" })
+vim.keymap.set("i", "<C-s>", vim.cmd.w, { desc = "Save File" })
 -- vim.keymap.set("n", "<A-e>", ":Ex<cr>", { desc = "Open netrw" })
 -- vim.keymap.set("n", "<leader>.", ":Ex<cr>", { desc = "Open netrw" })
-vim.keymap.set("n", "<A-e>", ":Triptych<CR>", { desc = "Open triptych" })
-vim.keymap.set("n", "<leader>.", ":Triptych<CR>", { desc = "Open triptych" })
+-- vim.keymap.set("n", "<A-e>", ":Triptych<CR>", { desc = "Open triptych" })
+-- vim.keymap.set("n", "<leader>.", ":Triptych<CR>", { desc = "Open triptych" })
 
 -- Move lines up and down
 vim.keymap.set("n", "<A-k>", ":m -2<CR>")
@@ -129,8 +132,8 @@ vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv")
 vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv")
 
 -- Better movement
-vim.keymap.set("n", "j", "gj")
-vim.keymap.set("n", "k", "gk")
+-- vim.keymap.set("n", "j", "gj")
+-- vim.keymap.set("n", "k", "gk")
 
 -- Improved line joining
 vim.keymap.set("n", "J", "mzJ`z")
@@ -159,7 +162,7 @@ vim.keymap.set("n", "<C-j>", "<cmd>cprev<CR>zz")
 -- 	[[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]],
 -- 	{ desc = "Replace word under cursor" }
 -- )
-vim.keymap.set("x", "<leader>S", '"zy<Esc>:%s/<C-R>z//g<Left><Left>', { desc = "Replace word under cursor" })
+vim.keymap.set("x", "<C-c><C-h>", '"zy<Esc>:%s/<C-R>z//g<Left><Left>', { desc = "Replace word under cursor" })
 
 -- Visual mode indentig
 -- Stay in indent mod
@@ -183,6 +186,9 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	end,
 })
 
+-- Toggler
+vim.keymap.set("n", "<leader>tl", "<cmd>set number!<CR>", { desc = "[T]oggle [L]ine Numbers" })
+
 -- Window management
 vim.keymap.set("n", "<leader>wc", vim.cmd.close, { desc = "[W]indow [C]lose" })
 vim.keymap.set("n", "<leader>wC", vim.cmd.close, { desc = "[W]indow [C]lose Except This" })
@@ -192,6 +198,16 @@ vim.keymap.set("n", "<leader>ws", vim.cmd.split, { desc = "[W]indow Split" })
 -- Buffer management
 vim.keymap.set("n", "<leader>bn", ":bn<cr>", { desc = "[B]uffer [N]ext" })
 vim.keymap.set("n", "<leader>bp", ":bp<cr>", { desc = "[B]uffer [P]revious" })
-vim.keymap.set("n", "<A-.>", ":bn<cr>", { desc = "[B]uffer [N]ext" })
-vim.keymap.set("n", "<A-,>", ":bp<cr>", { desc = "[B]uffer [P]revious" })
+-- vim.keymap.set("n", "<A-.>", ":bp<cr>", { desc = "[B]uffer [N]ext" })
+-- vim.keymap.set("n", "<A-,>", ":bn<cr>", { desc = "[B]uffer [P]revious" })
 vim.keymap.set("n", "<leader>bk", ":bd!<cr>", { desc = "[B]uffer [K]ill !!!" })
+vim.keymap.set("n", "<A-c>", ":bd!<cr>", { desc = "[B]uffer [K]ill !!!" })
+
+vim.keymap.set("c", "<space>", function()
+	local mode = vim.fn.getcmdtype()
+	if mode == "?" or mode == "/" then
+		return ".*"
+	else
+		return " "
+	end
+end, { expr = true })

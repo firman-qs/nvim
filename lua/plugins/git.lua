@@ -5,16 +5,16 @@ return {
 			signs = {
 				add = { text = "+" },
 				change = { text = ">" },
-				delete = { text = "_" },
-				topdelete = { text = "‾" },
+				delete = { text = "d" },
+				topdelete = { text = "d" },
 				changedelete = { text = "~" },
 				untracked = { text = "u" },
 			},
 			signs_staged = {
 				add = { text = "+" },
 				change = { text = ">" },
-				delete = { text = "_" },
-				topdelete = { text = "‾" },
+				delete = { text = "d" },
+				topdelete = { text = "d" },
 				changedelete = { text = "~" },
 				untracked = { text = "u" },
 			},
@@ -51,5 +51,13 @@ return {
 				col = 1,
 			},
 		})
+		vim.keymap.set("n", "<leader>gw", "<cmd>Gitsigns toggle_word_diff<CR>", { desc = "Gitsigns toggle_word_diff" })
+		vim.keymap.set("n", "<leader>gd", "<cmd>Gitsigns toggle_deleted<CR>", { desc = "Gitsigns toggle_deleted" })
+		vim.keymap.set(
+			"n",
+			"<leader>gh",
+			"<cmd>Gitsigns preview_hunk_inline<CR>",
+			{ desc = "Gitsigns preview_hunk_inline" }
+		)
 	end,
 }

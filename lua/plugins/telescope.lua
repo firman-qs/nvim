@@ -62,12 +62,13 @@ return { -- Fuzzy Finder (files, lsp, etc)
 					i = {
 						["<C-k>"] = actions.move_selection_previous, -- move to prev result
 						["<C-j>"] = actions.move_selection_next, -- move to next result
-						["<C-q>"] = actions.send_selected_to_qflist + actions.open_qflist,
+						["<C-q>"] = actions.smart_send_to_qflist + actions.open_qflist,
+						["<esc>"] = actions.close,
 					},
 				},
 				borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
-				layout_strategy = "bottom_pane",
-				-- layout_strategy = "flex",
+				-- layout_strategy = "bottom_pane",
+				layout_strategy = "flex",
 				layout_config = {
 					vertical = {
 						width = 0.75,
@@ -96,15 +97,21 @@ return { -- Fuzzy Finder (files, lsp, etc)
 		vim.keymap.set("n", "<leader>ph", builtin.help_tags, { desc = "[S]earch [H]elp" })
 		vim.keymap.set("n", "<leader>pk", builtin.keymaps, { desc = "[S]earch [K]eymaps" })
 		vim.keymap.set("n", "<leader>pf", builtin.find_files, { desc = "[S]earch [F]iles" })
+		vim.keymap.set("n", "<C-p>", builtin.find_files, { desc = "[S]earch [F]iles" })
 		vim.keymap.set("n", "<leader>ps", builtin.builtin, { desc = "[S]earch [S]elect Telescope" })
 		vim.keymap.set("n", "<leader>pw", builtin.grep_string, { desc = "[S]earch current [W]ord" })
 		vim.keymap.set("n", "<leader>pg", builtin.live_grep, { desc = "[S]earch by [G]rep" })
+		vim.keymap.set("n", "<C-F>", builtin.live_grep, { desc = "[S]earch by [G]rep" })
 		vim.keymap.set("n", "<leader>pd", builtin.diagnostics, { desc = "[S]earch [D]iagnostics" })
 		vim.keymap.set("n", "<leader>pr", builtin.resume, { desc = "[S]earch [R]esume" })
 		vim.keymap.set("n", "<leader>bi", builtin.buffers, { desc = "[B]uffers [I]nteractive" })
-		vim.keymap.set("n", "<leader>se", builtin.diagnostics, { desc = "[S]how [E]rrors" })
+		vim.keymap.set("n", "<leader>pn", ":Telescope notify<cr>", { desc = "[P]roject [N]otifications" })
+		-- vim.keymap.set("n", "<leader>se", builtin.diagnostics, { desc = "[S]how [E]rrors" })
 		vim.keymap.set("n", "<leader>p.", builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
 		vim.keymap.set("n", "<leader><leader>", builtin.buffers, { desc = "[ ] Find existing buffers" })
+		vim.keymap.set("n", "<leader>.", builtin.buffers, { desc = "[ ] Find existing buffers" })
+		vim.keymap.set("n", "<C-;>", builtin.buffers, { desc = "[ ] Find existing buffers" })
+		vim.keymap.set("n", "<leader>ht", builtin.colorscheme, { desc = "Search colorscheme" })
 
 		-- Slightly advanced example of overriding default behavior and theme
 		local fuzzy_find_my_buffer = function()
