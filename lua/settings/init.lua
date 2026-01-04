@@ -23,7 +23,7 @@ vim.opt.showmode = false
 -- Remove this option if you want your OS clipboard to remain independent
 -- See `:help 'clipboard'`
 vim.schedule(function()
-	vim.opt.clipboard = "unnamedplus"
+    vim.opt.clipboard = "unnamedplus"
 end)
 
 -- Enable break indent
@@ -86,7 +86,7 @@ vim.opt.swapfile = false
 vim.opt.backup = false
 
 -- Set undo directory
-vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
+vim.opt.undodir = vim.fn.expand('~/.vim/undodir')
 
 -- Append special characters to 'isfname'
 vim.opt.isfname:append("@-@")
@@ -179,11 +179,11 @@ vim.keymap.set("n", "<leader>fp", "<cmd>e ~/.config/nvim/init.lua<CR>")
 
 -- Highlight yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
-	desc = "Highlight when yanking (copying) text",
-	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
-	callback = function()
-		vim.highlight.on_yank()
-	end,
+    desc = "Highlight when yanking (copying) text",
+    group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
+    callback = function()
+        vim.highlight.on_yank()
+    end,
 })
 
 -- Toggler
@@ -204,10 +204,10 @@ vim.keymap.set("n", "<leader>bk", ":bd!<cr>", { desc = "[B]uffer [K]ill !!!" })
 vim.keymap.set("n", "<A-c>", ":bd!<cr>", { desc = "[B]uffer [K]ill !!!" })
 
 vim.keymap.set("c", "<space>", function()
-	local mode = vim.fn.getcmdtype()
-	if mode == "?" or mode == "/" then
-		return ".*"
-	else
-		return " "
-	end
+    local mode = vim.fn.getcmdtype()
+    if mode == "?" or mode == "/" then
+        return ".*"
+    else
+        return " "
+    end
 end, { expr = true })

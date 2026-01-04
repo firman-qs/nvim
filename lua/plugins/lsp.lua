@@ -218,10 +218,10 @@ return {
 			local capabilities = vim.lsp.protocol.make_client_capabilities()
 			capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
 			-- require("lspconfig").gdscript.setup(capabilities)
-			require("lspconfig")["gdscript"].setup({
-				name = "godot",
-				cmd = vim.lsp.rpc.connect("127.0.0.1", "6005"),
-			})
+			-- require("lspconfig")["gdscript"].setup({
+			-- 	name = "godot",
+			-- 	cmd = vim.lsp.rpc.connect("127.0.0.1", "6005"),
+			-- })
 
 			-- Enable the following language servers
 			--  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
