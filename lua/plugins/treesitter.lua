@@ -60,7 +60,7 @@ do
 		end,
 	})
 
-	require("nvim-treesitter.configs").setup({
+	require("nvim-treesitter.config").setup({
 		indent = { enable = true, disable = { "ruby" } },
 		incremental_selection = {
 			enable = false,
