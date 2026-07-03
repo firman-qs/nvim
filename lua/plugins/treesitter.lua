@@ -1,11 +1,27 @@
 local utils = require("utils")
 do
-	-- NOTE: You can also specify a branch or a specific commit
 	vim.pack.add({ { src = utils.gh("nvim-treesitter/nvim-treesitter"), version = "main" } })
 
 	-- Ensure basic parsers are installed
-	local parsers =
-		{ "bash", "c", "diff", "html", "lua", "luadoc", "markdown", "markdown_inline", "query", "vim", "vimdoc" }
+	local parsers = {
+		"bash",
+		"c",
+		"diff",
+		"html",
+		"lua",
+		"luadoc",
+		"markdown",
+		"markdown_inline",
+		"query",
+		"vim",
+		"vimdoc",
+		"svelte",
+		"typescript",
+		"javascript",
+		"rust",
+		"css",
+		"c_sharp",
+	}
 	require("nvim-treesitter").install(parsers)
 
 	---@param buf integer
@@ -60,16 +76,46 @@ do
 		end,
 	})
 
-	require("nvim-treesitter.config").setup({
-		indent = { enable = true, disable = { "ruby" } },
-		incremental_selection = {
-			enable = false,
-			keymaps = {
-				init_selection = "ii",
-				scope_incremental = "ij",
-				node_incremental = "ii",
-				node_decremental = "II",
-			},
-		},
-	})
+	-- require("nvim-treesitter.config").setup({
+	-- 	install_dir = vim.fn.stdpath("data") .. "/site",
+	-- 	ensure_installed = {
+	-- 		"bash",
+	-- 		"c",
+	-- 		"diff",
+	-- 		"html",
+	-- 		"lua",
+	-- 		"luadoc",
+	-- 		"markdown",
+	-- 		"typescript",
+	-- 		"javascript",
+	-- 		"svelte",
+	-- 		"markdown_inline",
+	-- 		"query",
+	-- 		"vim",
+	-- 		"vimdoc",
+	-- 	},
+	-- 	auto_install = true,
+	-- 	highlight = {
+	-- 		enable = true,
+	-- 		-- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
+	-- 		--  If you are experiencing weird indenting issues, add the language to
+	-- 		--  the list of additional_vim_regex_highlighting and disabled languages for indent.
+	-- 		additional_vim_regex_highlighting = { "ruby" },
+	-- 	},
+	-- 	indent = { enable = true, disable = { "ruby" } },
+	-- 	incremental_selection = {
+	-- 		enable = false,
+	-- 		keymaps = {
+	-- 			init_selection = "ii",
+	-- 			scope_incremental = "ij",
+	-- 			node_incremental = "ii",
+	-- 			node_decremental = "II",
+	-- 		},
+	-- 	},
+	-- })
+	-- require("nvim-treesitter.config").setup({
+	-- 	highlight = {
+	-- 		enable = true,
+	-- 	},
+	-- })
 end

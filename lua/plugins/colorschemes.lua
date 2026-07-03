@@ -32,5 +32,16 @@ do
 		dim_inactive = false,
 		transparent_mode = true,
 	})
-	vim.cmd.colorscheme("gruvbox")
+	-- vim.cmd.colorscheme("gruvbox")
+
+	-- =====================================================================
+	-- one dark
+	-- ---------------------------------------------------------------------
+	vim.pack.add({
+		"https://github.com/navarasu/onedark.nvim",
+	})
+	require("onedark").setup({
+		style = "darker",
+	})
+	require("onedark").load()
 end

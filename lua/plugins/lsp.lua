@@ -100,14 +100,19 @@ do
 		-- clangd = {},
 		-- gopls = {},
 		-- pyright = {},
-		-- rust_analyzer = {},
+		rust_analyzer = {},
+		svelte = {},
+		html = {},
+		cssls = {},
+		eslint = {},
+		tailwindcss = {},
+
 		--
 		-- Some languages (like typescript) have entire language plugins that can be useful:
 		--    https://github.com/pmizio/typescript-tools.nvim
 		--
 		-- But for many setups, the LSP (`ts_ls`) will work just fine
 		-- ts_ls = {},
-
 		stylua = {}, -- Used to format Lua code
 
 		-- Special Lua Config, as recommended by neovim help docs
@@ -204,4 +209,9 @@ do
 
 	-- typst
 	vim.pack.add({ utils.gh("kaarmu/typst.vim") })
+
+	-- typescript special
+	vim.pack.add({ utils.gh("nvim-lua/plenary.nvim") })
+	vim.pack.add({ utils.gh("pmizio/typescript-tools.nvim") })
+	require("typescript-tools").setup({})
 end

@@ -1,4 +1,3 @@
-print("Hello. Core settings and keymap loaded!")
 vim.loader.enable()
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
@@ -115,7 +114,7 @@ vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagn
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- latex shortocut becasuse my new keybaord backslas position is unreachable ssssssh
-vim.keymap.set("i", "<C-i>", "\\", { desc = "add backslash" })
+-- vim.keymap.set("i", "<C-i>", "\\", { desc = "add backslash" })
 vim.keymap.set("i", "<C-BS>", "<C-w>", { desc = "ctrl backspace" })
 
 -- Save file with Alt+S or <leader>fs
