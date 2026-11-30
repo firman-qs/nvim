@@ -6,7 +6,11 @@ return {
 	eslint = {},
 	julials = {
 		-- Mason's bundled SymbolServer crashes on Julia 1.13. Install the 1.12 channel with `juliaup add 1.12`.
-		cmd_env = { JULIAUP_CHANNEL = "1.12" },
+		cmd_env = {
+			JULIAUP_CHANNEL = "1.12",
+			JULIA_LSP_JULIA_BIN = vim.fs.joinpath(vim.fn.stdpath("config"), "scripts", "julials-julia"),
+			NVIM_JULIALS_SYSIMAGE_DIR = vim.fs.joinpath(vim.fn.stdpath("data"), "julials-sysimages"),
+		},
 	},
 	tailwindcss = {},
 	tinymist = {

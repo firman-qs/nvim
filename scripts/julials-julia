@@ -1,0 +1,21 @@
+#!/bin/sh
+
+# Mason also uses this executable for --version and for its symbol-indexing worker.
+for argument do
+	case "$argument" in
+		*/libexec/extension/scripts/languageserver/main.jl)
+			package_dir=${argument%/libexec/extension/scripts/languageserver/main.jl}
+			receipt="$package_dir/mason-receipt.json"
+			if [ -n "${JULIA_SSI_VERSION:-}" ] && [ -n "${NVIM_JULIALS_SYSIMAGE_DIR:-}" ] && [ -r "$receipt" ]; then
+				checksum=$(sha256sum < "$receipt") || break
+				image="$NVIM_JULIALS_SYSIMAGE_DIR/$JULIA_SSI_VERSION-${checksum%% *}.so"
+				if [ -r "$image" ] && [ -s "$image" ]; then
+					exec julia --sysimage="$image" "$@"
+				fi
+			fi
+			break
+			;;
+	esac
+done
+
+exec julia "$@"
