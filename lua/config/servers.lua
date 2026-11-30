@@ -4,7 +4,10 @@ return {
 	html = {},
 	cssls = {},
 	eslint = {},
-	julials = {},
+	julials = {
+		-- Mason's bundled SymbolServer crashes on Julia 1.13. Install the 1.12 channel with `juliaup add 1.12`.
+		cmd_env = { JULIAUP_CHANNEL = "1.12" },
+	},
 	tailwindcss = {},
 	tinymist = {
 		on_attach = function(client, bufnr)
