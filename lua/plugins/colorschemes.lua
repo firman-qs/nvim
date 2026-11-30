@@ -1,12 +1,7 @@
 return {
 	{
 		"folke/tokyonight.nvim",
-		priority = 1000,
 		opts = { transparent = true, styles = { comments = { italic = false } } },
-		config = function(_, opts)
-			require("tokyonight").setup(opts)
-			vim.cmd.colorscheme("tokyonight")
-		end,
 	},
 	"Ferouk/bearded-nvim",
 	"shaunsingh/nord.nvim",
@@ -62,6 +57,7 @@ return {
 		opts = {
 			bold = false,
 			italic = { strings = false, emphasis = false, comments = false, operators = false, folds = false },
+			transparent_mode = true,
 		},
 	},
 }
