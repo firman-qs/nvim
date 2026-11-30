@@ -1,47 +1,67 @@
-local u = require("utils")
-do
-	-- =====================================================================
-	-- tokyo night
-	-- ---------------------------------------------------------------------
-	vim.pack.add({ u.gh("folke/tokyonight.nvim") })
-	---@diagnostic disable-next-line: missing-fields
-	require("tokyonight").setup({
-		styles = {
-			comments = { italic = false }, -- Disable italics in comments
+return {
+	{
+		"folke/tokyonight.nvim",
+		priority = 1000,
+		opts = { transparent = true, styles = { comments = { italic = false } } },
+		config = function(_, opts)
+			require("tokyonight").setup(opts)
+			vim.cmd.colorscheme("tokyonight")
+		end,
+	},
+	"Ferouk/bearded-nvim",
+	"shaunsingh/nord.nvim",
+	"miikanissi/modus-themes.nvim",
+	"neanias/everforest-nvim",
+	{ "navarasu/onedark.nvim", opts = { style = "darker" } },
+	{
+		"mofiqul/dracula.nvim",
+		opts = {
+			colors = {
+				bg = "#282A36",
+				fg = "#F8F8F2",
+				selection = "#44475A",
+				comment = "#6272A4",
+				red = "#FF5555",
+				orange = "#FFB86C",
+				yellow = "#F1FA8C",
+				green = "#50fa7b",
+				purple = "#BD93F9",
+				cyan = "#8BE9FD",
+				pink = "#FF79C6",
+				bright_red = "#FF6E6E",
+				bright_green = "#69FF94",
+				bright_yellow = "#FFFFA5",
+				bright_blue = "#D6ACFF",
+				bright_magenta = "#FF92DF",
+				bright_cyan = "#A4FFFF",
+				bright_white = "#FFFFFF",
+				menu = "#21222C",
+				visual = "#3E4452",
+				gutter_fg = "#4B5263",
+				nontext = "#3B4048",
+				white = "#ABB2BF",
+				black = "#191A21",
+			},
+			show_end_of_buffer = true,
+			transparent_bg = true,
+			lualine_bg_color = "#44475a",
+			italic_comment = true,
+			overrides = {},
+		},
+	},
+	{
+		"craftzdog/solarized-osaka.nvim",
+		opts = {
+			style = "",
 			transparent = true,
-			terminal_colors = true,
+			styles = { comments = { italic = true }, keywords = { italic = true } },
 		},
-	})
-	-- vim.cmd.colorscheme("tokyonight-night")
-
-	-- =====================================================================
-	-- gruvbox
-	-- ---------------------------------------------------------------------
-	vim.pack.add({ u.gh("ellisonleao/gruvbox.nvim") })
-	require("gruvbox").setup({
-		undercurl = true,
-		underline = true,
-		bold = false,
-		italic = {
-			strings = false,
-			emphasis = false,
-			comments = false,
-			operators = false,
-			folds = false,
+	},
+	{
+		"ellisonleao/gruvbox.nvim",
+		opts = {
+			bold = false,
+			italic = { strings = false, emphasis = false, comments = false, operators = false, folds = false },
 		},
-		dim_inactive = false,
-		transparent_mode = true,
-	})
-	-- vim.cmd.colorscheme("gruvbox")
-
-	-- =====================================================================
-	-- one dark
-	-- ---------------------------------------------------------------------
-	vim.pack.add({
-		"https://github.com/navarasu/onedark.nvim",
-	})
-	require("onedark").setup({
-		style = "darker",
-	})
-	require("onedark").load()
-end
+	},
+}

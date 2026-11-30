@@ -1,171 +1,76 @@
-do
-	local function gh(repo)
-		return "https://github.com/" .. repo
-	end
+return {
+	"nvim-telescope/telescope.nvim",
+	dependencies = {
+		"nvim-lua/plenary.nvim",
+		"nvim-telescope/telescope-ui-select.nvim",
+		{
+			"nvim-telescope/telescope-fzf-native.nvim",
+			enabled = vim.fn.executable("make") == 1 and vim.fn.executable("cc") == 1,
+			build = "make",
+		},
+	},
+	config = function()
+		local telescope = require("telescope")
+		local actions = require("telescope.actions")
+		local builtin = require("telescope.builtin")
+		local themes = require("telescope.themes")
 
-	---@type (string|vim.pack.Spec)[]
-	local telescope_plugins = {
-		gh("nvim-lua/plenary.nvim"),
-		gh("nvim-telescope/telescope.nvim"),
-		gh("nvim-telescope/telescope-ui-select.nvim"),
-	}
-
-	if vim.fn.executable("make") == 1 then
-		table.insert(telescope_plugins, gh("nvim-telescope/telescope-fzf-native.nvim"))
-	end
-
-	vim.pack.add(telescope_plugins)
-
-	local actions = require("telescope.actions")
-
-	-- See `:help telescope` and `:help telescope.setup()`
-	require("telescope").setup({
-		-- You can put your default mappings / updates / etc. in here
-		--  All the info you're looking for is in `:help telescope.setup()`
-		--
-		defaults = {
-			path_display = { "truncate " },
-			mappings = {
-				i = {
-					["<C-k>"] = actions.move_selection_previous, -- move to prev result
-					["<C-j>"] = actions.move_selection_next, -- move to next result
-					["<C-q>"] = actions.smart_send_to_qflist + actions.open_qflist,
-					["<esc>"] = actions.close,
+		telescope.setup({
+			defaults = {
+				path_display = { "truncate" },
+				mappings = {
+					i = {
+						["<C-k>"] = actions.move_selection_previous,
+						["<C-j>"] = actions.move_selection_next,
+						["<C-q>"] = actions.smart_send_to_qflist + actions.open_qflist,
+						["<Esc>"] = actions.close,
+					},
+				},
+				borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
+				layout_strategy = "flex",
+				layout_config = {
+					vertical = { width = 0.75, height = 0.9 },
+					horizontal = { width = 0.85 },
+					flex = { width = 0.85, height = 0.9 },
 				},
 			},
-			borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
-			-- layout_strategy = "bottom_pane",
-			layout_strategy = "flex",
-			layout_config = {
-				vertical = {
-					width = 0.75,
-					height = 0.9,
-				},
-				horizontal = { width = 0.85 },
-				flex = {
-					width = 0.85,
-					height = 0.9,
-				},
-			},
-		},
-		-- pickers = {}
-		extensions = {
-			["ui-select"] = { require("telescope.themes").get_dropdown() },
-		},
-	})
-
-	-- Enable Telescope extensions if they are installed
-	pcall(require("telescope").load_extension, "fzf")
-	pcall(require("telescope").load_extension, "ui-select")
-
-	-- See `:help telescope.builtin`
-	local builtin = require("telescope.builtin")
-	vim.keymap.set("n", "<leader>ph", builtin.help_tags, { desc = "[S]earch [H]elp" })
-	vim.keymap.set("n", "<leader>pk", builtin.keymaps, { desc = "[S]earch [K]eymaps" })
-	vim.keymap.set("n", "<leader>pf", builtin.find_files, { desc = "[S]earch [F]iles" })
-	vim.keymap.set("n", "<C-p>", builtin.find_files, { desc = "[S]earch [F]iles" })
-	vim.keymap.set("n", "<leader>ps", builtin.builtin, { desc = "[S]earch [S]elect Telescope" })
-	vim.keymap.set("n", "<leader>pw", builtin.grep_string, { desc = "[S]earch current [W]ord" })
-	vim.keymap.set("n", "<leader>pg", builtin.live_grep, { desc = "[S]earch by [G]rep" })
-	vim.keymap.set("n", "<C-F>", builtin.live_grep, { desc = "[S]earch by [G]rep" })
-	vim.keymap.set("n", "<leader>pd", builtin.diagnostics, { desc = "[S]earch [D]iagnostics" })
-	vim.keymap.set("n", "<leader>pr", builtin.resume, { desc = "[S]earch [R]esume" })
-	vim.keymap.set("n", "<leader>bi", builtin.buffers, { desc = "[B]uffers [I]nteractive" })
-	vim.keymap.set("n", "<leader>pn", ":Telescope notify<cr>", { desc = "[P]roject [N]otifications" })
-	-- vim.keymap.set("n", "<leader>se", builtin.diagnostics, { desc = "[S]how [E]rrors" })
-	vim.keymap.set("n", "<leader>p.", builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
-	vim.keymap.set("n", "<leader><leader>", builtin.buffers, { desc = "[ ] Find existing buffers" })
-	vim.keymap.set("n", "<leader>.", builtin.buffers, { desc = "[ ] Find existing buffers" })
-	vim.keymap.set("n", "<C-;>", builtin.buffers, { desc = "[ ] Find existing buffers" })
-	vim.keymap.set("n", "<leader>ht", builtin.colorscheme, { desc = "Search colorscheme" })
-
-	local fuzzy_find_my_buffer = function()
-		-- You can pass additional configuration to Telescope to change the theme, layout, etc.
-		builtin.current_buffer_fuzzy_find(require("telescope.themes").get_ivy({
-			winblend = 0,
-			previewer = true,
-		}))
-	end
-	-- vim.keymap.set("n", "/", fuzzy_find_my_buffer, { desc = "[/] Fuzzily search in current buffer" })
-	vim.keymap.set("n", "<leader>sb", fuzzy_find_my_buffer, { desc = "[SB] Fuzzily search in current buffer" })
-	vim.keymap.set("n", "<c-f>", fuzzy_find_my_buffer, { desc = "[SB] Fuzzily search in current buffer" })
-	vim.keymap.set("n", "<leader>/", fuzzy_find_my_buffer, { desc = "[SB] Fuzzily search in current buffer" })
-
-	vim.keymap.set("n", "<leader>s/", function()
-		builtin.live_grep({
-			grep_open_files = true,
-			prompt_title = "Live Grep in Open Files",
+			extensions = { ["ui-select"] = { themes.get_dropdown() } },
 		})
-	end, { desc = "[S]earch [/] in Open Files" })
+		pcall(telescope.load_extension, "fzf")
+		telescope.load_extension("ui-select")
 
-	vim.keymap.set("n", "<leader>sn", function()
-		builtin.find_files({ cwd = vim.fn.stdpath("config") })
-	end, { desc = "[S]earch [N]eovim files" })
+		local function map(keys, picker, desc)
+			vim.keymap.set("n", keys, picker, { desc = desc })
+		end
+		local function search_buffer()
+			builtin.current_buffer_fuzzy_find(themes.get_ivy({ winblend = 0, previewer = true }))
+		end
 
-	-- Add Telescope-based LSP pickers when an LSP attaches to a buffer.
-	-- If you later switch picker plugins, this is where to update these mappings.
-	vim.api.nvim_create_autocmd("LspAttach", {
-		group = vim.api.nvim_create_augroup("telescope-lsp-attach", { clear = true }),
-		callback = function(event)
-			local buf = event.buf
-
-			-- Find references for the word under your cursor.
-			vim.keymap.set("n", "grr", builtin.lsp_references, { buffer = buf, desc = "[G]oto [R]eferences" })
-
-			-- Jump to the implementation of the word under your cursor.
-			-- Useful when your language has ways of declaring types without an actual implementation.
-			vim.keymap.set("n", "gri", builtin.lsp_implementations, { buffer = buf, desc = "[G]oto [I]mplementation" })
-
-			-- Jump to the definition of the word under your cursor.
-			-- This is where a variable was first declared, or where a function is defined, etc.
-			-- To jump back, press <C-t>.
-			vim.keymap.set("n", "grd", builtin.lsp_definitions, { buffer = buf, desc = "[G]oto [D]efinition" })
-
-			-- Fuzzy find all the symbols in your current document.
-			-- Symbols are things like variables, functions, types, etc.
-			vim.keymap.set("n", "gO", builtin.lsp_document_symbols, { buffer = buf, desc = "Open Document Symbols" })
-
-			-- Fuzzy find all the symbols in your current workspace.
-			-- Similar to document symbols, except searches over your entire project.
-			vim.keymap.set(
-				"n",
-				"gW",
-				builtin.lsp_dynamic_workspace_symbols,
-				{ buffer = buf, desc = "Open Workspace Symbols" }
-			)
-
-			-- Jump to the type of the word under your cursor.
-			-- Useful when you're not sure what type a variable is and you want to see
-			-- the definition of its *type*, not where it was *defined*.
-			vim.keymap.set(
-				"n",
-				"grt",
-				builtin.lsp_type_definitions,
-				{ buffer = buf, desc = "[G]oto [T]ype Definition" }
-			)
-		end,
-	})
-
-	-- Override default behavior and theme when searching
-	vim.keymap.set("n", "<leader>/", function()
-		-- You can pass additional configuration to Telescope to change the theme, layout, etc.
-		builtin.current_buffer_fuzzy_find(require("telescope.themes").get_dropdown({
-			winblend = 10,
-			previewer = false,
-		}))
-	end, { desc = "[/] Fuzzily search in current buffer" })
-
-	-- It's also possible to pass additional configuration options.
-	--  See `:help telescope.builtin.live_grep()` for information about particular keys
-	vim.keymap.set("n", "<leader>s/", function()
-		builtin.live_grep({
-			grep_open_files = true,
-			prompt_title = "Live Grep in Open Files",
-		})
-	end, { desc = "[S]earch [/] in Open Files" })
-
-	-- Shortcut for searching your Neovim configuration files
-	vim.keymap.set("n", "<leader>sn", function()
-		builtin.find_files({ cwd = vim.fn.stdpath("config"), follow = true })
-	end, { desc = "[S]earch [N]eovim files" })
-end
+		map("<leader>ph", builtin.help_tags, "Find help")
+		map("<leader>pk", builtin.keymaps, "Find keymaps")
+		map("<leader>pf", builtin.find_files, "Find files")
+		map("<C-p>", builtin.find_files, "Find files")
+		map("<leader>ps", builtin.builtin, "List Telescope pickers")
+		map("<leader>pw", builtin.grep_string, "Search word under cursor")
+		map("<leader>pg", builtin.live_grep, "Search project text")
+		map("<leader>pd", builtin.diagnostics, "Find diagnostics")
+		map("<leader>pr", builtin.resume, "Resume previous picker")
+		map("<leader>p.", builtin.oldfiles, "Find recent files")
+		map("<leader>bi", builtin.buffers, "Find buffers")
+		map("<leader><leader>", builtin.buffers, "Find buffers")
+		map("<leader>.", builtin.buffers, "Find buffers")
+		map("<C-;>", builtin.buffers, "Find buffers")
+		map("<leader>ht", builtin.colorscheme, "Pick a colorscheme")
+		map("<leader>sb", search_buffer, "Search current buffer")
+		map("<C-f>", search_buffer, "Search current buffer")
+		map("<leader>/", function()
+			builtin.current_buffer_fuzzy_find(themes.get_dropdown({ winblend = 10, previewer = false }))
+		end, "Search current buffer")
+		map("<leader>s/", function()
+			builtin.live_grep({ grep_open_files = true, prompt_title = "Search Open Files" })
+		end, "Search open files")
+		map("<leader>sn", function()
+			builtin.find_files({ cwd = vim.fn.stdpath("config"), follow = true })
+		end, "Find Neovim config files")
+	end,
+}
