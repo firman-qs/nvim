@@ -1,13 +1,98 @@
 return {
 	{
 		"folke/tokyonight.nvim",
-		opts = { transparent = true, styles = { comments = { italic = false } } },
+		opts = {
+			transparent = true,
+			styles = {
+				comments = { italic = false },
+			},
+		},
 	},
-	"Ferouk/bearded-nvim",
+	{
+		"shaunsingh/nord.nvim",
+	},
+	-- {
+	-- 	"Ferouk/bearded-nvim",
+	-- 	opts = {
+	-- 		flavor = "solarized-reversed", -- see flavor list below
+	-- 		transparent = true,
+	-- 		bold = true,
+	-- 		italic = true,
+	-- 		dim_inactive = false,
+	-- 		terminal_colors = true,
+	-- 	},
+	-- },
+	{
+		"edeneast/nightfox.nvim",
+		config = function()
+			-- Default options
+			require("nightfox").setup({
+				options = {
+					-- Compiled file's destination location
+					compile_path = vim.fn.stdpath("cache") .. "/nightfox",
+					compile_file_suffix = "_compiled", -- Compiled file suffix
+					transparent = true, -- Disable setting background
+					terminal_colors = true, -- Set terminal colors (vim.g.terminal_color_*) used in `:terminal`
+					dim_inactive = false, -- Non focused panes set to alternative background
+					module_default = true, -- Default enable value for modules
+					colorblind = {
+						enable = false, -- Enable colorblind support
+						simulate_only = false, -- Only show simulated colorblind colors and not diff shifted
+						severity = {
+							protan = 0, -- Severity [0,1] for protan (red)
+							deutan = 0, -- Severity [0,1] for deutan (green)
+							tritan = 0, -- Severity [0,1] for tritan (blue)
+						},
+					},
+					styles = { -- Style to be applied to different syntax groups
+						comments = "NONE", -- Value is any valid attr-list value `:help attr-list`
+						conditionals = "NONE",
+						constants = "NONE",
+						functions = "NONE",
+						keywords = "NONE",
+						numbers = "NONE",
+						operators = "NONE",
+						strings = "NONE",
+						types = "NONE",
+						variables = "NONE",
+					},
+					inverse = { -- Inverse highlight for different types
+						match_paren = false,
+						visual = false,
+						search = false,
+					},
+					modules = { -- List of various plugins and additional options
+						-- ...
+					},
+				},
+				palettes = {},
+				specs = {},
+				groups = {},
+			})
+
+			-- setup must be called before loading
+			vim.cmd("colorscheme nightfox")
+		end,
+	},
 	"shaunsingh/nord.nvim",
-	"miikanissi/modus-themes.nvim",
+	{
+		"miikanissi/modus-themes.nvim",
+		opts = {
+			transparent = true,
+		},
+	},
 	"neanias/everforest-nvim",
-	{ "navarasu/onedark.nvim", opts = { style = "darker" } },
+	{
+		"navarasu/onedark.nvim",
+		opts = {
+			style = "darker",
+			transparent = false,
+			term_colors = true,
+			lualine = {
+				transparent = true, -- lualine center bar transparency
+			},
+		},
+	},
 	{
 		"mofiqul/dracula.nvim",
 		opts = {

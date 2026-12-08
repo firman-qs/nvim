@@ -4,13 +4,25 @@ return {
 	opts = function()
 		local bufferline = require("bufferline")
 		return {
+			highlights = function(defaults)
+				local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
+				local background = normal.bg and ("#%06x"):format(normal.bg) or "NONE"
+				-- Neovim draws this group underneath Bufferline's own highlights.
+				vim.api.nvim_set_hl(0, "TabLineFill", { link = "Normal" })
+
+				for _, highlight in pairs(defaults.highlights) do
+					highlight.bg = background
+					highlight.ctermbg = normal.ctermbg
+				end
+				return defaults.highlights
+			end,
 			options = {
 				mode = "tabs",
 				style_preset = {
 					bufferline.style_preset.no_italic,
 					bufferline.style_preset.no_bold,
 				},
-				themable = true,
+				themable = false,
 				numbers = "ordinal",
 				middle_mouse_command = "bdelete! %d",
 				indicator = {
